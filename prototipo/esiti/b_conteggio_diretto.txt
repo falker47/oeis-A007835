@@ -1,0 +1,21 @@
+numero di alberi = A000055 per n=1..18: OK
+n=5: alberi orientati 27 - insiemi distinti 21 - gruppi con lo stesso insieme [2, 2, 2, 2, 3]
+ n   alberi    diretto    formula
+ 1        1          1          1  OK  0.0 s
+ 2        1          1          1  OK  0.0 s
+ 3        1          3          3  OK  0.0 s
+ 4        2          8          8  OK  0.0 s
+ 5        3         21         21  OK  0.0 s
+ 6        6         52         52  OK  0.0 s
+ 7       11        124        124  OK  0.0 s
+ 8       23        284        284  OK  0.0 s
+ 9       47        629        629  OK  0.0 s
+10      106       1352       1352  OK  0.0 s
+11      235       2829       2829  OK  0.0 s
+12      551       5777       5777  OK  0.1 s
+13     1301      11544      11544  OK  0.1 s
+14     3159      22620      22620  OK  0.1 s  <- termine nuovo
+15     7741      43529      43529  OK  0.6 s  <- termine nuovo
+16    19320      82409      82409  OK  3.7 s  <- termine nuovo
+17    48629     153677     153677  OK  26.9 s  <- termine nuovo
+18   123867     282634     282634  OK  82.9 s  <- termine nuovo

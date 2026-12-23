@@ -1,0 +1,19 @@
+ n  insiemi  alberi costruiti e controllati
+ 2        1        1  ok
+ 3        3        3  ok
+ 4        8        8  ok
+ 5       21       21  ok
+ 6       52       52  ok
+ 7      124      124  ok
+ 8      284      284  ok
+ 9      629      629  ok
+10     1352     1352  ok
+11     2829     2829  ok
+12     5777     5777  ok
+13    11544    11544  ok
+14    22620    22620  ok
+15    43529    43529  ok
+16    82409    82409  ok
+17   153677   153677  ok
+insiemi a caso con n = 20, 50, 100, 300 e 1000: 5060 prove
+ESITO: la costruzione riesce sempre

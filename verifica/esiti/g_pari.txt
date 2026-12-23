@@ -1,0 +1,61 @@
+Prove di a007835.gp del 23/12/2026 sulle pagine web di PARI, copiate dalla pagina.
+PARI/GP 2.19.1. Il testo incollato e' quello del file, confrontato con SHA-256 (ea2735b7d0700ee9...).
+H e' l'impronta: la stessa funzione e' in f_bfile.py e da' gli stessi numeri sul b-file (vedi f_bfile.txt).
+Il valore di getabstime()-t e' il tempo in millisecondi.
+
+=== https://pari.math.u-bordeaux.fr/gpwasm.html (32 bit)
+
+? seq(31)
+%2 = [1, 1, 3, 8, 21, 52, 124, 284, 629, 1352, 2829, 5777, 11544, 22620, 43529, 82409, 153677, 282634, 513146, 920628, 1633362, 2867957, 4986805, 8592084, 14676528, 24866454, 41807554, 69779111, 115659650, 190446864, 311626381]
+
+? H(v)=my(h=0); for(i=1, #v, h=(h*1000003+v[i])%(2^127-1)); h;
+t=getabstime(); v=seq(31); [#v, H(v), getabstime()-t]
+%4 = [31, 112109033845507725289424800024117031814, 19]
+
+? [seq(1), seq(2), seq(3), seq(4), seq(13)==[1,1,3,8,21,52,124,284,629,1352,2829,5777,11544]]
+%5 = [[1], [1, 1], [1, 1, 3], [1, 1, 3, 8], 1]
+
+? t=getabstime(); v=seq(100); [#v, H(v), v[100], getabstime()-t]
+%6 = [100, 113493381910339188231752733788441693638, 79030184760319694564, 2070]
+
+? version()
+%7 = [2, 19, 1, 31357, "780bfb18cf"]
+
+Col computer occupato da altri calcoli, seq(100) aveva impiegato 6907 millisecondi: stessa impronta.
+
+=== https://pari.math.u-bordeaux.fr/gpwasm64.html (64 bit, col computer occupato)
+
+? w=seq(31); [#w, H(w)]
+%3 = [31, 112109033845507725289424800024117031814]
+
+? t=getabstime(); v=seq(100); getabstime()-t
+%6 = 34437
+
+? [#v, v[100], H(v)]
+%7 = [100, 79030184760319694564, 113493381910339188231752733788441693638]
+
+=== I giri del programma per n = 5 (32 bit)
+
+Dopo ogni coppia [a, b] stampa T[2], T[3], T[4], T[5]. In T[k] il numero davanti a y^i dice quanti insiemi di nodi
+che non sono foglie danno k nodi e hanno in tutto i entrate.
+
+? giri(5)
+[0, 2]: [1, 1, 1, 1]
+[0, 3]: [1, 1, 2, 2]
+[0, 4]: [1, 1, 2, 3]
+[1, 1]: [1, y + 1, y^2 + y + 2, y^3 + y^2 + 2*y + 3]
+[1, 2]: [1, y + 1, y^2 + 2*y + 2, y^3 + 2*y^2 + 3*y + 3]
+[1, 3]: [1, y + 1, y^2 + 2*y + 2, y^3 + 2*y^2 + 4*y + 3]
+[2, 0]: [1, y^2 + y + 1, y^4 + y^3 + 2*y^2 + 2*y + 2, y^6 + y^5 + 2*y^4 + 3*y^3 + 4*y^2 + 4*y + 3]
+[2, 1]: [1, y^2 + y + 1, y^4 + y^3 + 3*y^2 + 2*y + 2, y^6 + y^5 + 3*y^4 + 4*y^3 + 5*y^2 + 4*y + 3]
+[2, 2]: [1, y^2 + y + 1, y^4 + y^3 + 3*y^2 + 2*y + 2, y^6 + y^5 + 3*y^4 + 4*y^3 + 6*y^2 + 4*y + 3]
+[3, 0]: [1, y^2 + y + 1, y^4 + 2*y^3 + 3*y^2 + 2*y + 2, y^6 + 2*y^5 + 4*y^4 + 5*y^3 + 6*y^2 + 4*y + 3]
+[3, 1]: [1, y^2 + y + 1, y^4 + 2*y^3 + 3*y^2 + 2*y + 2, y^6 + 2*y^5 + 4*y^4 + 6*y^3 + 6*y^2 + 4*y + 3]
+[4, 0]: [1, y^2 + y + 1, y^4 + 2*y^3 + 3*y^2 + 2*y + 2, y^6 + 2*y^5 + 5*y^4 + 6*y^3 + 6*y^2 + 4*y + 3]
+
+Il termine a(k) e' la somma dei numeri davanti a y^i con i < k, meno la somma degli altri.
+Per k = 5: 3 + 4 + 6 + 6 + 5 - 2 - 1 = 21. Per k = 4: 2 + 2 + 3 + 2 - 1 = 8.
+
+giri e' lo stesso programma con una riga che stampa:
+giri(n)={my(T=vector(n+1)); T[2]=1;
+  for(a=0, n-1, for(b=0, n-1-a, if(a+b>1, for(k=a+b+1, n, T[k]+=y^a*T[k-a-b+1]); print([a,b], ": ", T[2..n]))))}

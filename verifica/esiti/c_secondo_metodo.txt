@@ -1,0 +1,10 @@
+a(13) = 11544
+a(14) = 22620
+a(18) = 282634
+a(19) = 513146
+a(25) = 14676528
+a(50) = 1455053671400
+a(75) = 18587383760385006
+a(100) = 79030184760319694564
+termini pubblicati: tutti uguali
+ESITO: a(1..100) con il secondo metodo e con la formula: tutti uguali

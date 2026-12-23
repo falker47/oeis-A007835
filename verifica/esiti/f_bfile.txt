@@ -1,0 +1,6 @@
+secondo metodo: 100 righe confrontate, tutte uguali
+pubblicati    : 13 righe confrontate, tutte uguali
+b007835.txt: 100 righe, 1600 byte, a(100) = 79030184760319694564
+impronta dei primi 31 termini: 112109033845507725289424800024117031814
+impronta di tutti i termini:   113493381910339188231752733788441693638
+ESITO: il file va bene
