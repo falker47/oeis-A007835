@@ -77,7 +77,7 @@ I testi per OEIS (commenti, note, risposte agli editor) li scrive Mauri: https:/
 
 ## File
 
-- `dimostrazione.md`: la dimostrazione della formula, scritta dopo che Mauri l'ha rispiegata in chat il 23/12/2026
+- `dimostrazione.md`: la dimostrazione della formula. È di Mauri; il testo l'ha steso Claude dopo la sua spiegazione in chat del 23/12/2026
 - `a007835.gp`: il programma PARI
 - `b007835.txt`: il b-file, 100 termini
 - `scheda_invio.md`: i campi da incollare su OEIS, i passi sul sito e i fatti per rispondere agli editor
